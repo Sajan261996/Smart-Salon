@@ -3,14 +3,13 @@ import { createNativeStackNavigator } from '@react-navigation/native-stack';
 
 import Splash from '../pages/Splash';
 import Login from '../pages/Login';
-import Location from '../pages/Location';
-import ServiceType from '../pages/ServiceType';
+import OTP from '../pages/OTP';
 import Home from '../pages/Home';
 
 const Stack = createNativeStackNavigator();
 
 export default function AppNavigator() {
-  const isAuthenticated = false; // STUB ONLY
+  const isAuthenticated = false;
 
   return (
     <Stack.Navigator screenOptions={{ headerShown: false }}>
@@ -18,13 +17,10 @@ export default function AppNavigator() {
         <>
           <Stack.Screen name="Splash" component={Splash} />
           <Stack.Screen name="Login" component={Login} />
+          <Stack.Screen name="OTP" component={OTP} />
         </>
       ) : (
-        <>
-          <Stack.Screen name="Location" component={Location} />
-          <Stack.Screen name="ServiceType" component={ServiceType} />
-          <Stack.Screen name="Home" component={Home} />
-        </>
+        <Stack.Screen name="Home" component={Home} />
       )}
     </Stack.Navigator>
   );
